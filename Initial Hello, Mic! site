@@ -1,0 +1,83 @@
+index.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hello, Mic!</title>
+  <style>
+    :root { --bg:#ffffff; --fg:#111111; --card:#f5f5f5; --border:#e5e5e5; }
+    .dark { --bg:#111111; --fg:#f5f5f5; --card:#1b1b1b; --border:#2a2a2a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: var(--bg);
+      color: var(--fg);
+      display: grid;
+      min-height: 100dvh;
+      place-items: center;
+    }
+    .card {
+      width: min(620px, 92vw);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 40px); }
+    p { margin: 0 0 16px; line-height: 1.5; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: inherit;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .pill {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: .8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="pill">Demo app</div>
+    <h1>Hello, Mic!</h1>
+    <p>This is your very first app powered by ChatGPT (Codex) + GitHub.</p>
+    <div class="row">
+      <button id="toggle">Toggle Dark Mode</button>
+      <button id="count">Clicked 0 times</button>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('toggle');
+    const countBtn = document.getElementById('count');
+
+    // Dark Mode (remembers your choice)
+    const saved = localStorage.getItem('theme') || 'light';
+    if (saved === 'dark') root.classList.add('dark');
+
+    toggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Counter
+    let clicks = 0;
+    countBtn.addEventListener('click', () => {
+      clicks++;
+      countBtn.textContent = `Clicked ${clicks} ${clicks === 1 ? 'time' : 'times'}`;
+    });
+  </script>
+</body>
+</html>
